@@ -9,12 +9,8 @@
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": [
-        "/^\\.github/workflows/build-docs\\.yml$/"
-      ],
-      "matchStrings": [
-        "pip install zensical==(?<currentValue>[0-9.]+)"
-      ],
+      "managerFilePatterns": ["/^\\.github/workflows/build-docs\\.yml$/"],
+      "matchStrings": ["pip install zensical==(?<currentValue>[0-9.]+)"],
       "depNameTemplate": "zensical",
       "datasourceTemplate": "pypi"
     }
