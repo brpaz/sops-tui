@@ -1,35 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:best-practices",
+    "github>brpaz/renovate-config:go",
     ":automergeMinor",
     ":prConcurrentLimit10",
-    "security:gomodIndirectSecurityUpdates",
-    "helpers:goXPackagesChangelogLink",
-    "helpers:goXPackagesNameLink",
-    "helpers:pinGitHubActionDigests",
     "docker:pinDigests"
-  ],
-  "labels": [
-    "dependencies"
-  ],
-  "reviewers": [
-    "brpaz"
-  ],
-  "schedule": ["before 6am on monday"],
-  "minimumReleaseAge": "3 days",
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "labels": ["security"]
-  },
-  "osvVulnerabilityAlerts": true,
-  "postUpdateOptions": ["gomodTidy"],
-  "packageRules": [
-    {
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "github actions"
-    }
   ],
   "customManagers": [
     {
